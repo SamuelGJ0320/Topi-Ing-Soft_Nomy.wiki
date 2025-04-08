@@ -1,5 +1,3 @@
-# Sistema de Recomendación de Restaurantes basado en Embeddings
-
 ## Archivos Nuevos
 
 ### `embedding_recommender.py`
