@@ -1,6 +1,6 @@
-#Sistema de Recomendación de Restaurantes basado en Embeddings
+# Sistema de Recomendación de Restaurantes basado en Embeddings
 
-##Archivos Nuevos
+## Archivos Nuevos
 
 ### `embedding_recommender.py`
 - Se encuentra dentro de la app `restaurant` y hace lo siguiente:
@@ -24,9 +24,9 @@
 
 ---
 
-##Cambios en `views.py`
+## Cambios en `views.py`
 
-###Modificaciones en la vista `restaurant(request)`:
+### Modificaciones en la vista `restaurant(request)`:
 - Se agregó la nueva dependencia:
   ```python
   from .recommender_provider import RecommenderProvider
@@ -36,7 +36,7 @@
   recommender = RecommenderProvider.get_instance()
   restaurants, best_restaurant = recommender.get_recommendations(prompt)
 
-##Ventajas de esta inversion de dependencia:
+## Ventajas de esta inversion de dependencia:
 
 - Separación entre vistas y lógica de recomendación.
 - La lógica de recomendación puede usarse fácilmente en otras vistas.
