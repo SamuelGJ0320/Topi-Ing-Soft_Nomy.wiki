@@ -1,16 +1,12 @@
 ## **Normalización de modelos**
 
-Se aplicó el patrón de diseño Normalización de modelos usando herencia con modelos abstractos de Django.
+Para evitar tener código repetido en mis modelos, apliqué el patrón de normalización usando herencia con modelos abstractos en Django. Me di cuenta de que tanto Review como Reservation compartían campos como restaurant, user y created_at, así que creé un modelo base llamado RestaurantInteraction del que ambos heredan.
 
-Se identificó que los modelos Review y Reservation compartían campos comunes (restaurant, user, created_at). Para evitar duplicación de código y mejorar la mantenibilidad del proyecto, se creó un modelo base llamado RestaurantInteraction, del cual ambos modelos heredan.
-
-Permitiendo tener una arquitectura más limpia y coherente, reutilizar lógica futura, facilitar cambios estructurales que impacten múltiples modelos relacionados.
+Esto me permitió tener una estructura más limpia, fácil de mantener y mucho más escalable si más adelante necesito hacer cambios que afecten ambos modelos al tiempo.
 
 
 ## **Vistas CRUD**
 
-Se implementó el patrón de diseño Vistas CRUD con controladores utilizando las vistas genéricas basadas en clases (Class-Based Views) de Django.
+Migré la lógica de la vista de reservas a una vista basada en clases (CreateView) para aplicar el patrón CRUD de forma más organizada. Usar CBVs me ayudó a separar responsabilidades, escribir menos código repetido y tener mayor control sobre cada paso del proceso.
 
-Este patrón mejora la organización del código, separa cada acción del ciclo CRUD en clases distintas, facilita la reutilización y mantiene la coherencia arquitectónica del proyecto.
-
-Además, se personalizó el método form_valid() para asociar automáticamente al usuario autenticado con cada review, cumpliendo principios de responsabilidad y seguridad.
+Personalicé el método form_valid() para asociar automáticamente el usuario autenticado a la reserva y también enviar una notificación por WhatsApp. Esto asegura que la reserva quede bien ligada al usuario y le da un toque más completo a la experiencia.
